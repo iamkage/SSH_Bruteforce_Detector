@@ -1,17 +1,17 @@
 #!/bin/bash
 
-# 1. Determinazione dinamica della cartella dello script (Path Relativo)
+# 1. RELATIVE PATH GITHUB REPOSITORY
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 LOG_FILE="$SCRIPT_DIR/../logs/network_traffic.log"
 
-# 2. Soglia configurabile (usa il primo argomento $1 se presente, altrimenti default = 4)
+# 2. PERSONALIZING THRESHOLD
 THRESHOLD="${1:-4}"
 
 echo "=============================="
 echo "===== BRUTEFORCE DETECTOR ===="
 echo "=============================="
 
-# 3. Error Handling: Verifichiamo se il file di log esiste davvero
+# 3. CHECKING LOG EXISTENCE
 if [ ! -f "$LOG_FILE" ]; then
     echo "❌ ERROR: Log file not found at: $LOG_FILE"
     echo "Please ensure the sample log exists in the 'logs/' directory."
@@ -25,7 +25,7 @@ echo ""
 echo "CHECKING ATTEMPTS (Threshold: > $THRESHOLD)"
 echo "-----------------------------------------"
 
-# 4. Pipeline e ciclo di controllo
+# 4. CONTROL CICLING
 FAILED_ATTEMPTS=$(grep "FAILED" "$LOG_FILE" | awk '{print $2}' | sort | uniq -c | sort -nr)
 
 echo "$FAILED_ATTEMPTS" | while read -r COUNT IP; do
