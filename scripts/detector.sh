@@ -6,6 +6,10 @@ LOG_FILE="$SCRIPT_DIR/../logs/network_traffic.log"
 
 # 2. PERSONALIZING THRESHOLD
 THRESHOLD="${1:-4}"
+if ! [[ "$THRESHOLD" =~ ^[0-9]+$ ]]; then
+       echo "❌ ERROR: Threshold must be a number" >&2
+       exit 1
+   fi
 
 echo "=============================="
 echo "===== BRUTEFORCE DETECTOR ===="
