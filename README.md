@@ -25,7 +25,7 @@ Brute-force attacks are among the most common threats faced by exposed Linux ser
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/YOUR_USERNAME/ssh-bruteforce-detector.git](https://github.com/YOUR_USERNAME/ssh-bruteforce-detector.git)
+   git clone [https://github.com/iamkage/ssh-bruteforce-detector.git](https://github.com/iamkage/ssh-bruteforce-detector.git)
    cd ssh-bruteforce-detector
    ```
 
