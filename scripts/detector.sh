@@ -16,7 +16,7 @@ echo "===== BRUTEFORCE DETECTOR ===="
 echo "=============================="
 
 # 3. CHECKING LOG EXISTENCE
-if [ ! -f "$LOG_FILE" ]; then
+if [[ ! -f "$LOG_FILE" ]]; then
     echo "❌ ERROR: Log file not found at: $LOG_FILE"
     echo "Please ensure the sample log exists in the 'logs/' directory."
     exit 1
@@ -33,8 +33,8 @@ echo "-----------------------------------------"
 FAILED_ATTEMPTS=$(grep "FAILED" "$LOG_FILE" | awk '{print $2}' | sort | uniq -c | sort -nr)
 
 echo "$FAILED_ATTEMPTS" | while read -r COUNT IP; do
-    if [ -n "$COUNT" ]; then
-        if [ "$COUNT" -gt "$THRESHOLD" ]; then
+    if [[ -n "$COUNT" ]] && [[ "$COUNT" =~ ^[0-9]+$ ]]; then
+        if [[ "$COUNT" -gt "$THRESHOLD" ]]; then
             echo "🚨 [ALERT] Possible Brute Force from IP: $IP ($COUNT attempts failed)"
         fi
     fi
